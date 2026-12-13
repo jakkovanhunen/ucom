@@ -434,7 +434,8 @@ fn build_with_a_profile_passes_it_to_unity() {
     assert_contains(&log, &format!("-activeBuildProfile {PROFILE_PATH}"));
     assert_contains(&log, &format!("--ucom-build-profile {PROFILE_PATH}"));
     assert_contains(&log, "--ucom-build-target StandaloneOSX");
-    assert_contains(&log, "Builds/Debug/OSXUniversal");
+    let output_dir = Path::new("Builds").join("Debug").join("OSXUniversal");
+    assert_contains(&log, &output_dir.to_string_lossy());
     assert!(!log.contains("-buildTarget"), "{log}");
 }
 
@@ -1548,6 +1549,7 @@ fn files_in(dir: &Path) -> Vec<PathBuf> {
 // Assertions and process helpers
 //
 
+#[cfg(unix)]
 const TIMEOUT: Duration = Duration::from_secs(30);
 
 fn stdout(output: &Output) -> String {

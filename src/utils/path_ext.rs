@@ -95,10 +95,12 @@ mod tests {
 
     #[test]
     fn command_arg_leaves_a_plain_path_alone() {
-        assert_eq!(
-            Path::new("Games/My-Game_2").command_arg(),
+        let expected = if cfg!(windows) {
+            "Games\\My-Game_2"
+        } else {
             "Games/My-Game_2"
-        );
+        };
+        assert_eq!(Path::new("Games/My-Game_2").command_arg(), expected);
     }
 
     #[test]
